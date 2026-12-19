@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="BizSphere Account Manager" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+
+            <lightning-combobox
+                label="Filter by Account Type"
+                value={selectedType}
+                options={typeOptions}
+                onchange={handleTypeChange}>
+            </lightning-combobox>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading accounts">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-top_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={hasAccounts}>
+                <div class="slds-m-top_medium">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredAccounts}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template if:false={hasAccounts}>
+                <template if:false={isLoading}>
+                    <template if:false={error}>
+                        <p class="slds-p-top_medium">
+                            No accounts found for this type.
+                        </p>
+                    </template>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

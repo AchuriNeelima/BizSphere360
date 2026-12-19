@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="BizSphere Opportunity Manager" icon-name="standard:opportunity">
+        <div class="slds-p-around_medium">
+
+            <lightning-combobox
+                label="Filter by Opportunity Stage"
+                value={selectedStage}
+                options={stageOptions}
+                onchange={handleStageChange}>
+            </lightning-combobox>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading opportunities"></lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-top_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={hasOpportunities}>
+                <div class="slds-m-top_medium">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredOpportunities}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template if:false={hasOpportunities}>
+                <template if:false={isLoading}>
+                    <template if:false={error}>
+                        <p class="slds-p-top_medium">
+                            No opportunities found for this stage.
+                        </p>
+                    </template>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

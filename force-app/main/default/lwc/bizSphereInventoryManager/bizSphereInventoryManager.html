@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="BizSphere Inventory Management" icon-name="standard:product">
+        <div class="slds-p-around_medium">
+
+            <lightning-combobox
+                label="Filter by Stock Status"
+                value={selectedStatus}
+                options={statusOptions}
+                onchange={handleStatusChange}>
+            </lightning-combobox>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading inventory"></lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-top_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={hasInventories}>
+                <div class="slds-m-top_medium">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredInventories}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template if:false={hasInventories}>
+                <template if:false={isLoading}>
+                    <template if:false={error}>
+                        <p class="slds-p-top_medium">
+                            No inventory records found for this status.
+                        </p>
+                    </template>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,76 @@
+<template>
+    <lightning-card title="BizSphere 360 Dashboard"
+                    icon-name="standard:dashboard">
+
+        <div class="slds-p-around_medium">
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading dashboard">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={hasData}>
+                <div class="slds-grid slds-wrap slds-gutters">
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                        <div class="metric-card">
+                            <p>Total Accounts</p>
+                            <h2>{dashboardData.totalAccounts}</h2>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                        <div class="metric-card">
+                            <p>Open Opportunities</p>
+                            <h2>{dashboardData.openOpportunities}</h2>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                        <div class="metric-card">
+                            <p>Open Leads</p>
+                            <h2>{dashboardData.openLeads}</h2>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                        <div class="metric-card">
+                            <p>Open Cases</p>
+                            <h2>{dashboardData.openCases}</h2>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                        <div class="metric-card">
+                            <p>Pending Invoices</p>
+                            <h2>{dashboardData.pendingInvoices}</h2>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                        <div class="metric-card">
+                            <p>Failed Payments</p>
+                            <h2>{dashboardData.failedPayments}</h2>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                        <div class="metric-card">
+                            <p>Low Stock Inventory</p>
+                            <h2>{dashboardData.lowStockInventories}</h2>
+                        </div>
+                    </div>
+
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-around_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

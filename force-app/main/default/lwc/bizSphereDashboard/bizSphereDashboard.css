@@ -1,0 +1,28 @@
+.metric-card {
+    background: #ffffff;
+    border: 1px solid #d8dde6;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 16px;
+    min-height: 115px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+.metric-card p {
+    color: #52606d;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.metric-card h2 {
+    color: #0176d3;
+    font-size: 30px;
+    font-weight: 700;
+}

@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="BizSphere Case Manager" icon-name="standard:case">
+        <div class="slds-p-around_medium">
+
+            <lightning-combobox
+                label="Filter by Case Status"
+                value={selectedStatus}
+                options={statusOptions}
+                onchange={handleStatusChange}>
+            </lightning-combobox>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading cases"></lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-top_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={hasCases}>
+                <div class="slds-m-top_medium">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredCases}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template if:false={hasCases}>
+                <template if:false={isLoading}>
+                    <template if:false={error}>
+                        <p class="slds-p-top_medium">
+                            No cases found for this status.
+                        </p>
+                    </template>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

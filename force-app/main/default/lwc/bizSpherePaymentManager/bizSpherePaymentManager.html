@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title="BizSphere Payment Management"
+                    icon-name="standard:payment_gateway">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-combobox
+                label="Filter by Payment Status"
+                value={selectedStatus}
+                options={statusOptions}
+                onchange={handleStatusChange}>
+            </lightning-combobox>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading payments">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-top_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={hasPayments}>
+                <div class="slds-m-top_medium">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredPayments}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template if:false={hasPayments}>
+                <template if:false={isLoading}>
+                    <template if:false={error}>
+                        <p class="slds-p-top_medium">
+                            No payments found for this status.
+                        </p>
+                    </template>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
